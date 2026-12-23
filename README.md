@@ -39,27 +39,28 @@
 
 ### For Users
 
-No build required! Download the installer for your platform from the [Releases](https://github.com/daigotanaka0714/image-crunch/releases) page.
+No build required! Download the installer for your platform. These links always point to the latest release:
 
 | Platform | File | Notes |
 |----------|------|-------|
-| macOS (Apple Silicon) | `Image.Crunch_*_aarch64.dmg` | For M1/M2/M3 Macs |
-| macOS (Intel) | `Image.Crunch_*_x64.dmg` | For Intel Macs |
-| Windows | `Image.Crunch_*_x64-setup.exe` | Installer |
-| Windows | `Image.Crunch_*_x64.msi` | MSI package |
+| macOS (Apple Silicon) | [`ImageCrunch_macos_aarch64.dmg`](https://github.com/daigotanaka0714/image-crunch/releases/latest/download/ImageCrunch_macos_aarch64.dmg) | For M1 and later Macs |
+| macOS (Intel) | [`ImageCrunch_macos_x64.dmg`](https://github.com/daigotanaka0714/image-crunch/releases/latest/download/ImageCrunch_macos_x64.dmg) | For Intel Macs |
+| Windows | [`ImageCrunch_windows_x64-setup.exe`](https://github.com/daigotanaka0714/image-crunch/releases/latest/download/ImageCrunch_windows_x64-setup.exe) | Installer (64-bit) |
+
+Older versions and release notes are on the [Releases](https://github.com/daigotanaka0714/image-crunch/releases) page. Each release also carries files with the version in their name (`Image.Crunch_<version>_*`, plus an `.msi` for Windows).
 
 #### macOS Notes
 
-The app is not code-signed, so macOS Gatekeeper may block it from launching. Follow these steps to open the app:
+The macOS app is signed with a Developer ID and notarized by Apple, so it opens like any other app:
 
 1. Open the DMG file and drag the app to the Applications folder
-2. Right-click (or Control-click) the app and select "Open"
-3. Click "Open" in the security dialog
+2. Launch Image Crunch from Applications
 
-Alternatively, remove the quarantine attribute via Terminal:
-```bash
-xattr -cr /Applications/Image\ Crunch.app
-```
+The notarization ticket is stapled to the `ImageCrunch_macos_*.dmg` files above, so they open without an online check. The versioned `Image.Crunch_<version>_*.dmg` files are uploaded before stapling.
+
+#### Windows Notes
+
+The Windows installer is not code-signed yet, so Microsoft Defender SmartScreen may show "Windows protected your PC" the first time you run it. Click **More info**, then **Run anyway**.
 
 ### For Developers
 
